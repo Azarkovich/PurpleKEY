@@ -44,4 +44,4 @@ Les résultats SARIF sont aussi envoyés dans l'onglet *Security → Code scanni
 ## Limites
 - Les scans ne bloquent pas la CI (`continue-on-error`) : un job vert ne signifie pas « 0 finding », il faut lire les rapports.
 - Les SAST ne couvrent pas les tests (`tests/`) ; ils utilisent encore `mktemp`.
-- OWASP ZAP (DAST) n'est pas applicable à PurpleKEY (application de bureau, sans surface HTTP) ; il est exécuté contre DVWA dans un workflow séparé.
+- Pas de DAST : PurpleKEY est une application de bureau sans surface HTTP, un scanner dynamique comme OWASP ZAP ne s'applique pas ici.
