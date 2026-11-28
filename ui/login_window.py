@@ -7,6 +7,7 @@
 # ----- IMPORTS -----
 import sys
 import os
+import tempfile
 
 from PySide6.QtWidgets import (
     QWidget, QVBoxLayout, QLabel, 
@@ -187,7 +188,8 @@ class LoginWindow(QWidget):
 
 if __name__ == "__main__":
     app = QApplication(sys.argv)
-    tmp = tempfile.mktemp(suffix='.vault')
+    tmpdir = tempfile.TemporaryDirectory()  # supprimé automatiquement à la sortie
+    tmp = os.path.join(tmpdir.name, 'test.vault')
     vault = Vault(FileStorage(tmp))
     win = LoginWindow(vault)
     win.show()

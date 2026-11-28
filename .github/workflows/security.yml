@@ -11,7 +11,7 @@ on:
 
 permissions:
   contents: read
-  security-events: write   
+  security-events: write   # nécessaire pour envoyer les résultats SARIF dans l'onglet Security
 
 jobs:
   # ---------- SAST : Bandit ----------
@@ -38,7 +38,7 @@ jobs:
 
       - name: Envoyer dans l'onglet Security
         if: always()
-        uses: github/codeql-action/upload-sarif@v3
+        uses: github/codeql-action/upload-sarif@v4
         with:
           sarif_file: bandit.sarif
           category: bandit
@@ -77,7 +77,7 @@ jobs:
 
       - name: Envoyer dans l'onglet Security
         if: always()
-        uses: github/codeql-action/upload-sarif@v3
+        uses: github/codeql-action/upload-sarif@v4
         with:
           sarif_file: semgrep.sarif
           category: semgrep
